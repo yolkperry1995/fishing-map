@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>苏州钓鱼地图</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎣 苏州钓鱼地图</h1>
+  <div id="mode" class="mode"></div>
+</header>
+
+<section id="weather" class="card">
+  <div class="wx-head">
+    <div><div class="wx-title">今日钓鱼指数</div><div id="wx-date" class="muted"></div></div>
+    <div id="wx-score" class="score">--</div>
+  </div>
+  <div id="wx-summary" class="muted">加载天气中…</div>
+  <div id="wx-grid" class="wx-grid"></div>
+  <div id="wx-hours" class="wx-hours"></div>
+  <div id="wx-days" class="wx-days"></div>
+</section>
+
+<section class="card map-card">
+  <div id="map"></div>
+  <div class="map-tools">
+    <button id="btn-locate">📍 我的位置</button>
+    <button id="btn-add-mode">➕ 点地图选钓点</button>
+  </div>
+  <p class="muted small">点「点地图选钓点」后在地图上点一下，或用「我的位置」，再填下面表单。</p>
+</section>
+
+<section class="card">
+  <h2>添加钓点</h2>
+  <form id="add-form">
+    <div class="row"><label>位置</label><input id="f-coord" readonly placeholder="先在地图上选位置"></div>
+    <div class="row"><label>名称</label><input id="f-name" maxlength="40" placeholder="如：阳澄湖西岸芦苇荡" required></div>
+    <div class="row"><label>目标鱼</label><input id="f-fish" maxlength="30" placeholder="如：鲫鱼、鲤鱼"></div>
+    <div class="row"><label>备注</label><input id="f-note" maxlength="120" placeholder="如：水深2米，夜钓好"></div>
+    <div class="row"><label>你的昵称</label><input id="f-owner" maxlength="20" placeholder="如：老pu" required></div>
+    <div class="row"><label>删除口令</label><input id="f-code" maxlength="20" placeholder="自己设一个，删钓点时用" required></div>
+    <button type="submit" class="primary">标到地图上</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>钓点列表 <span id="spot-count" class="muted"></span></h2>
+  <div id="spot-list"></div>
+</section>
+
+<footer class="muted small">底图 © 高德地图 · 天气 Open-Meteo · 指数仅供参考，安全第一</footer>
+
+<script src="vendor/leaflet.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
